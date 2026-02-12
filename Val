@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #ff4d88;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 22px;
+    }
+
+    #noBtn {
+      background-color: #ff4d4d;
+      color: white;
+      font-size: 22px;
+    }
+
+    #message {
+      margin-top: 40px;
+      font-size: 30px;
+      color: #cc0066;
+    }
+
+    iframe {
+      display: none; /* hides the video player */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <button id="yesBtn">Yes 🥰</button>
+  <button id="noBtn">No 😢</button>
+
+  <div id="message"></div>
+
+  <!-- Careless Whisper (autoplay) -->
+  <iframe id="music"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/izGwDsrQ1eQ?autoplay=1&loop=1&playlist=izGwDsrQ1eQ"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    let noSize = 22;
+    let yesSize = 22;
+
+    const phrases = [
+      "Are you sure? 🥺",
+      "Really sure?? 😳",
+      "Think again 👀",
+      "I’m literally playing Careless Whisper 🎷",
+      "Don’t do this to me 😭",
+      "The saxophone is crying.",
+      "Just press yes already 😌"
+    ];
+
+    let clickCount = 0;
+
+    noBtn.addEventListener("click", () => {
+      clickCount++;
+
+      // Shrink NO button
+      noSize -= 3;
+      if (noSize < 8) noSize = 8;
+      noBtn.style.fontSize = noSize + "px";
+      noBtn.style.padding = (noSize / 2) + "px";
+
+      // Grow YES button
+      yesSize += 5;
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.style.padding = (yesSize / 2) + "px";
+
+      // Change text
+      noBtn.innerText = phrases[Math.min(clickCount, phrases.length - 1)];
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>YAYYYYY 💕</h1>
+        <p style="font-size:30px;">You just made my entire year. 💖</p>
+        <p style="font-size:20px;">The sax approves. 🎷</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
